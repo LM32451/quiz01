@@ -6,6 +6,7 @@ include_once "./api/db.php";
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <!-- saved from url=(0068)?do=admin&redo=title -->
 <html xmlns="http://www.w3.org/1999/xhtml">
+
 <head>
 	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
@@ -89,43 +90,47 @@ include_once "./api/db.php";
 				<div style="width:99%; height:87%; margin:auto; overflow:auto; border:#666 1px solid;">
 					<p class="t cent botli">網站標題管理</p>
 
-					<table width="100%">
-						<tbody>
-							<tr class="yel">
-								<td width="45%">網站標題</td>
-								<td width="23%">替代文字</td>
-								<td width="7%">顯示</td>
-								<td width="7%">刪除</td>
-								<td></td>
-							</tr>
+					<form action="./api/edit_title.php" method="post">
 
-							<?php
-							$rows = $Title->all();
-							foreach ($rows as $row):
-							?>
-								<tr>
-									<td>
-										<img src="./upload/<?= $row['img']; ?>" style="width:300px;height:30px">
-									</td>
-									<td>
-										<input type="text" name="text" value="<?= $row['text']; ?>">
-									</td>
-									<td>
-										<input type="radio" name="sh" value="<?= $row['id']; ?>">
-									</td>
-									<td>
-										<input type="checkbox" name="del" value="<?= $row['id']; ?>">
-									</td>
-									<td>
-										<button>更新圖片</button>
-									</td>
+						<table width="100%">
+							<tbody>
+								<tr class="yel">
+									<td width="45%">網站標題</td>
+									<td width="23%">替代文字</td>
+									<td width="7%">顯示</td>
+									<td width="7%">刪除</td>
+									<td></td>
 								</tr>
 
-							<?php
-							endforeach;
-							?>
+								<?php
+								dd($_POST);
+								$rows = $Title->all();
+								foreach ($rows as $row):
+								?>
+									<tr>
+										<td>
+											<img src="./upload/<?= $row['img']; ?>" style="width:300px;height:30px">
+										</td>
+										<td>
+											<input type="text" name="text[]" value="<?= $row['text']; ?>">
+										</td>
+										<td>
+											<input type="radio" name="sh" value="<?= $row['id']; ?>" <?= ($row['sh'] == 1) ? "checked" : ""; ?>>
+										</td>
+										<td>
+											<input type="checkbox" name="del[]" value="<?= $row['id']; ?>">
+										</td>
+										<td>
+											<button type="button">更新圖片</button>
+											<input type="hidden" name="id[]" value="<?= $row['id']; ?>">
+										</td>
+									</tr>
 
-						</tbody>
+								<?php
+								endforeach;
+								?>
+					</form>
+					</tbody>
 					</table>
 					<table style="margin-top:40px; width:70%;">
 						<tbody>
